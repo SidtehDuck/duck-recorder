@@ -87,13 +87,13 @@ def stop():
 
 def save():
     if dialog(): raise Trouble('LMMS has a dialog open: answer it first')
-    press(find(main(), 'button', '^Save current project|^Save'))
+    press(find(main(), 'button', '^Save current project$'))
     if not wait(lambda: not modified(), 5): raise Trouble('LMMS did not save')
 
 def open_song(path):
     """load a song in the window that is open; the current one must be saved"""
     if modified(): raise Trouble('unsaved changes in LMMS')
-    press(find(main(), 'button', '^Open existing project'))
+    press(find(main(), 'button', '^Open existing project$'))
     d = wait(dialog)
     if not d: raise Trouble('the Open dialog did not appear')
     box = wait(lambda: find(d, 'text', '.*', 12), 3)
